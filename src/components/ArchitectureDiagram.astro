@@ -1,0 +1,49 @@
+---
+import type { ArchitectureNode } from '../data/projects';
+import { t, type Lang, type Localized } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  title: Localized;
+  description: Localized;
+  nodes: ArchitectureNode[];
+  /** `stack`: vertical, used as a card's lead visual. `row`: horizontal strip. */
+  layout?: 'stack' | 'row';
+}
+
+const { lang, title, description, nodes, layout = 'stack' } = Astro.props;
+const row = layout === 'row';
+---
+
+<figure class:list={['flex gap-6', row ? 'flex-col lg:flex-row lg:items-center lg:gap-10' : 'h-full flex-col justify-center']}>
+  <figcaption class:list={[row ? 'lg:order-first lg:w-64 lg:shrink-0' : 'order-last']}>
+    <p class="text-sm font-medium">{t(title, lang)}</p>
+    <p class="text-muted mt-1 text-xs leading-relaxed">{t(description, lang)}</p>
+  </figcaption>
+  <ol class:list={['relative grid gap-2.5', row && 'flex-1 sm:grid-cols-2 xl:grid-cols-4']}>
+    {
+      nodes.map((node, i) => (
+        <li class="relative">
+          <div
+            class:list={[
+              'border-line bg-surface flex h-full items-center gap-4 rounded-xl border px-4 py-3.5 shadow-sm shadow-black/10',
+              !row && 'transition-transform duration-500 group-hover:translate-x-[calc(var(--i)*4px)]',
+            ]}
+            style={`--i:${i}`}
+          >
+            <span class="bg-accent-soft text-accent grid size-8 shrink-0 place-items-center rounded-lg font-mono text-xs font-semibold">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <div class="min-w-0">
+              <p class="font-mono text-sm font-medium">{node.name}</p>
+              <p class="text-muted text-xs">{t(node.description, lang)}</p>
+            </div>
+          </div>
+          {!row && i < nodes.length - 1 && (
+            <span aria-hidden="true" class="bg-line-strong absolute -bottom-2.5 left-8 h-2.5 w-px" />
+          )}
+        </li>
+      ))
+    }
+  </ol>
+</figure>

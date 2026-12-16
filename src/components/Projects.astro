@@ -1,0 +1,25 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import ProjectCard from './ProjectCard.astro';
+import { projects } from '../data/projects';
+import { t, ui, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+<section id="projects" class="py-24 sm:py-32" aria-labelledby="projects-title">
+  <div class="shell">
+    <SectionHeading
+      id="projects"
+      kicker={t(ui.sections.projects.kicker, lang)}
+      title={t(ui.sections.projects.title, lang)}
+    />
+    <div class="space-y-8 sm:space-y-10">
+      {projects.map((project, i) => <ProjectCard project={project} index={i} lang={lang} />)}
+    </div>
+  </div>
+</section>

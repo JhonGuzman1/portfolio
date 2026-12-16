@@ -1,0 +1,41 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { about } from '../data/about';
+import { t, ui, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+<section id="about" class="border-line border-t py-24 sm:py-32" aria-labelledby="about-title">
+  <div class="shell">
+    <SectionHeading
+      id="about"
+      kicker={t(ui.nav.about, lang)}
+      title={t(about.title, lang)}
+      intro={t(about.intro, lang)}
+    />
+
+    <div class="grid gap-4 md:grid-cols-2">
+      {
+        about.areas.map((area, i) => (
+          <article class="card hover:border-line-strong flex flex-col p-6 transition-colors sm:p-7" data-reveal>
+            <div class="flex items-baseline justify-between gap-4">
+              <h3 class="text-lg font-semibold tracking-tight">{t(area.title, lang)}</h3>
+              <span class="text-faint font-mono text-xs">{String(i + 1).padStart(2, '0')}</span>
+            </div>
+            <p class="text-muted mt-3 text-sm leading-relaxed text-pretty">{t(area.description, lang)}</p>
+            <ul class="mt-auto flex flex-wrap gap-1.5 pt-5">
+              {area.tags.map((tag) =>
+                typeof tag === 'string' ? <li class="chip font-mono">{tag}</li> : <li class="chip">{t(tag, lang)}</li>,
+              )}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

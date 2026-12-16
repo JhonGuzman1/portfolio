@@ -1,0 +1,57 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { expertise, type ExpertiseArea } from '../data/expertise';
+import { t, ui, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+/** One simple line icon per area (24×24, stroke-based). */
+const icons: Record<ExpertiseArea['id'], string> = {
+  backend: '<rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/>',
+  frontend: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14l-2 2 2 2M16 14l2 2-2 2"/>',
+  enterprise: '<path d="M4 20V8l8-4 8 4v12"/><path d="M9 20v-6h6v6M4 20h16"/>',
+  data: '<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',
+  cloud: '<path d="M7 18a4.5 4.5 0 0 1-.5-9A6 6 0 0 1 18 9.5a4 4 0 0 1-.5 8.5z"/>',
+  ai: '<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>',
+};
+---
+
+<section id="stack" class="border-line border-t py-24 sm:py-32" aria-labelledby="stack-title">
+  <div class="shell">
+    <SectionHeading id="stack" kicker={t(ui.sections.stack.kicker, lang)} title={t(ui.sections.stack.title, lang)} />
+
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        expertise.map((area) => (
+          <article class="card hover:border-line-strong group p-6 transition-colors" data-reveal>
+            <div class="flex items-center gap-3">
+              <span class="bg-accent-soft text-accent grid size-10 place-items-center rounded-xl">
+                <svg
+                  viewBox="0 0 24 24"
+                  class="size-5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  set:html={icons[area.id]}
+                />
+              </span>
+              <h3 class="font-semibold tracking-tight">{t(area.title, lang)}</h3>
+            </div>
+            <ul class="mt-5 flex flex-wrap gap-1.5">
+              {area.items.map((item) => (
+                <li class="chip group-hover:text-fg transition-colors">{item}</li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

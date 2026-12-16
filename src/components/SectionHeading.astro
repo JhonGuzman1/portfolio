@@ -1,0 +1,18 @@
+---
+interface Props {
+  id: string;
+  kicker: string;
+  title: string;
+  intro?: string;
+}
+
+const { id, kicker, title, intro } = Astro.props;
+---
+
+<div class="mb-12 max-w-2xl sm:mb-16" data-reveal>
+  <p class="kicker mb-4"><span class="bg-accent h-px w-6" aria-hidden="true"></span>{kicker}</p>
+  <h2 id={`${id}-title`} class="text-3xl font-semibold tracking-[-0.03em] text-balance sm:text-[2.6rem] sm:leading-[1.1]">
+    {title}
+  </h2>
+  {intro && <p class="text-muted mt-5 leading-relaxed text-pretty">{intro}</p>}
+</div>

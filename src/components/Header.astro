@@ -1,0 +1,63 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+import { site } from '../data/site';
+import { homePath, t, ui, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const other: Lang = lang === 'es' ? 'en' : 'es';
+
+const nav = [
+  { label: ui.nav.about, href: '#about' },
+  { label: ui.nav.projects, href: '#projects' },
+  { label: ui.nav.stack, href: '#stack' },
+];
+---
+
+<header class="fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-5 sm:pt-4">
+  <div
+    class="border-line bg-bg/70 mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 rounded-full border pr-2 pl-3 backdrop-blur-xl sm:pl-4"
+  >
+    <a href="#top" class="flex items-center gap-2.5" aria-label={site.name}>
+      <span class="bg-accent text-accent-ink grid size-8 place-items-center rounded-full font-mono text-[0.7rem] font-bold">
+        {site.mark}
+      </span>
+      <span class="hidden text-sm font-medium tracking-tight md:inline">{site.name}</span>
+    </a>
+
+    <nav aria-label={lang === 'es' ? 'Secciones' : 'Sections'} class="hidden sm:block">
+      <ul class="flex items-center gap-1 text-sm">
+        {
+          nav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="text-muted hover:text-fg hover:bg-surface-2 rounded-full px-3.5 py-2 transition-colors"
+              >
+                {t(item.label, lang)}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-1">
+      <a
+        href={homePath(other)}
+        hreflang={other}
+        lang={other}
+        class="text-muted hover:text-fg hover:bg-surface-2 flex h-9 items-center gap-1.5 rounded-full px-3 font-mono text-xs transition-colors"
+        aria-label={other === 'en' ? 'Read in English' : 'Leer en español'}
+      >
+        <span class:list={[lang === 'es' ? 'text-fg' : 'text-faint']}>ES</span>
+        <span class="text-faint">/</span>
+        <span class:list={[lang === 'en' ? 'text-fg' : 'text-faint']}>EN</span>
+      </a>
+      <ThemeToggle lang={lang} />
+    </div>
+  </div>
+</header>

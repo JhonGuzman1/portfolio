@@ -1,0 +1,150 @@
+---
+import { Image } from 'astro:assets';
+import type { Project } from '../data/projects';
+import { t, ui, type Lang } from '../i18n';
+import ArchitectureDiagram from './ArchitectureDiagram.astro';
+
+interface Props {
+  project: Project;
+  index: number;
+  lang: Lang;
+}
+
+const { project, index, lang } = Astro.props;
+const reversed = index % 2 === 1;
+const gallery = project.screenshots ?? [];
+---
+
+<article
+  id={project.id}
+  class="card group hover:border-line-strong scroll-mt-24 overflow-hidden transition-colors duration-300"
+  aria-labelledby={`${project.id}-name`}
+  data-reveal
+>
+  <div class="grid lg:grid-cols-2">
+    <!-- Visual -->
+    <div
+      class:list={[
+        'bg-surface-2 border-line relative min-w-0 overflow-hidden border-b lg:border-b-0',
+        reversed ? 'lg:order-2 lg:border-l' : 'lg:border-r',
+      ]}
+    >
+      <div
+        aria-hidden="true"
+        class="absolute inset-0 [background-image:radial-gradient(var(--line-strong)_1px,transparent_1px)] [background-size:18px_18px] opacity-50"
+      >
+      </div>
+
+      {
+        project.cover ? (
+          <div class="relative flex h-full flex-col justify-center gap-6 p-6 sm:p-10">
+            {[project.cover, ...gallery].map((shot) => (
+              <div class="border-line overflow-hidden rounded-xl border shadow-2xl shadow-black/30 transition-transform duration-500 ease-out group-hover:-translate-y-1.5">
+                <Image
+                  src={shot.src}
+                  alt={t(shot.alt, lang)}
+                  widths={[600, 900, 1200]}
+                  sizes="(min-width: 1024px) 560px, 100vw"
+                  class="block h-auto w-full"
+                />
+              </div>
+            ))}
+          </div>
+        ) : (
+          project.architecture && (
+            <div class="relative p-6 sm:p-10">
+              <ArchitectureDiagram lang={lang} {...project.architecture} />
+            </div>
+          )
+        )
+      }
+    </div>
+
+    <!-- Content -->
+    <div class="flex min-w-0 flex-col p-6 sm:p-10">
+      <div class="flex items-baseline justify-between gap-4">
+        <h3 id={`${project.id}-name`} class="text-2xl font-semibold tracking-[-0.025em] sm:text-[1.75rem]">
+          {t(project.name, lang)}
+        </h3>
+        <span class="text-faint font-mono text-xs">{String(index + 1).padStart(2, '0')}</span>
+      </div>
+      <p class="text-fg/90 mt-2 text-base">{t(project.tagline, lang)}</p>
+      <p class="text-muted mt-4 text-sm leading-relaxed text-pretty">{t(project.summary, lang)}</p>
+
+      <div class="mt-7">
+        <p class="text-faint mb-3 text-xs font-medium tracking-wide uppercase">{t(ui.project.implemented, lang)}</p>
+        <ul class="space-y-2 text-sm">
+          {
+            project.features.map((f) => (
+              <li class="flex gap-2.5">
+                <svg viewBox="0 0 16 16" class="text-accent mt-0.5 size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M3.5 8.5l3 3 6-7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>{t(f, lang)}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      {
+        project.planned && project.planned.length > 0 && (
+          <div class="mt-6">
+            <p class="text-faint mb-3 text-xs font-medium tracking-wide uppercase">{t(ui.project.planned, lang)}</p>
+            <ul class="text-muted space-y-2 text-sm">
+              {project.planned.map((f) => (
+                <li class="flex gap-2.5">
+                  <span class="border-faint mt-1 size-3 shrink-0 rounded-full border border-dashed" aria-hidden="true" />
+                  <span>{t(f, lang)}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+
+      <ul class="mt-7 flex flex-wrap gap-1.5" aria-label={t(ui.project.stack, lang)}>
+        {project.stack.map((s) => <li class="chip font-mono">{s}</li>)}
+      </ul>
+
+      {
+        project.links.length > 0 && (
+          <div class="mt-auto flex flex-wrap gap-3 pt-8">
+            {project.links.map((l) => (
+              <a href={l.href} target="_blank" rel="noopener noreferrer" class="btn-ghost group/link">
+                {t(l.label, lang)}
+                <span aria-hidden="true" class="text-accent transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5">
+                  ↗
+                </span>
+              </a>
+            ))}
+          </div>
+        )
+      }
+    </div>
+  </div>
+
+  {
+    project.cover && project.architecture && (
+      <div class="border-line bg-surface-2/50 border-t p-6 sm:p-10">
+        <ArchitectureDiagram lang={lang} layout="row" {...project.architecture} />
+      </div>
+    )
+  }
+
+  {
+    !project.cover && gallery.length > 0 && (
+      <div class:list={['border-line grid gap-4 border-t p-6 sm:p-10', gallery.length > 1 && 'sm:grid-cols-2']}>
+        {gallery.map((shot) => (
+          <Image
+            src={shot.src}
+            alt={t(shot.alt, lang)}
+            widths={[600, 900]}
+            sizes="(min-width: 640px) 50vw, 100vw"
+            class="border-line h-auto w-full rounded-lg border"
+          />
+        ))}
+      </div>
+    )
+  }
+</article>
