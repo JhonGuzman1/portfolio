@@ -22,15 +22,17 @@ To build with the same `base` path GitHub Pages will use, set the repo name: `GI
 
 **Content is data, components only render it.** All text lives in `src/data/*.ts` and `src/i18n/index.ts`; components should not contain user-facing copy.
 
-- Every text is a `Localized` value `{ es, en }`, resolved with `t(value, lang)` from `src/i18n/index.ts`. Technology names in tag lists are plain strings (same in both languages); translated tags use `Localized` (see `Tag` in `about.ts`).
+- Every text is a `Localized` value `{ es, en }`, resolved with `t(value, lang)` from `src/i18n/index.ts`. Technology names are plain strings (same in both languages).
 - `src/i18n/index.ts` holds interface strings (`ui`: nav, section kicker/titles, labels) and `homePath(lang)`, which builds locale URLs respecting `BASE_URL`.
 - `src/pages/index.astro` and `src/pages/en/index.astro` are one-liners rendering `components/Home.astro` with a `lang` prop; `lang` is threaded through every section component.
-- Data files: `site.ts` (name, role, hero summary, professional links), `about.ts` (Experience section: intro + 4 numbered areas), `projects.ts` (project cards), `expertise.ts` (Stack section).
+- Data files: `site.ts` (name, role, hero summary, professional links), `projects.ts` (projects, in display order), `expertise.ts` (Stack section).
 - `site.links` entries set to `null` are hidden everywhere; the Contact section renders only if at least one link is set.
 
-**Projects** (`projects.ts` → `ProjectCard.astro`): `features` lists only implemented functionality; `planned` (optional) renders under its own label. `cover` + `screenshots` are stacked in the visual column beside the text; a project without `cover` falls back to its `architecture` diagram. Images live in `src/assets/projects/` and are imported in `projects.ts` so `astro:assets` optimizes them.
+**Projects** (`projects.ts` → `ProjectCard.astro`): `features` lists only implemented functionality (an empty list hides the block); `planned` (optional) renders under its own label. `cover` is shown full width above the text with `screenshots` as thumbnails below it; `demo` (optional) adds a "Visit site" link on the project's image; a project without `cover` falls back to its `architecture` diagram. Images live in `src/assets/projects/` and are imported in `projects.ts` so `astro:assets` optimizes them.
 
-**Styling**: design tokens are CSS variables in `src/styles/global.css`, exposed to Tailwind via `@theme inline` (`bg-bg`, `text-fg`, `text-muted`, `border-line`, `text-accent`, …). Dark is the default; light mode is a `.light` class on `<html>` (custom variant `light:`), set before paint by an inline script in `BaseLayout.astro` and toggled by `ThemeToggle.astro` (persisted in `localStorage`). Shared classes (`.shell`, `.card`, `.chip`, `.kicker`, `.btn-primary`, `.btn-ghost`) are in `@layer components`; Tailwind 4 cannot `@apply` one of these inside another. Elements with `data-reveal` fade in on scroll (only when JS runs; respects reduced motion). Grid children containing wide content need `min-w-0` to avoid mobile overflow.
+**Styling**: design tokens are CSS variables in `src/styles/global.css`, exposed to Tailwind via `@theme inline` (`bg-bg`, `text-fg`, `text-muted`, `border-line`, `text-accent`, …). Dark is the default; light mode is a `.light` class on `<html>` (custom variant `light:`), set before paint by an inline script in `BaseLayout.astro` and toggled by `ThemeToggle.astro` (persisted in `localStorage`). The only shared class is `.chip` (tags), in `@layer components`. Grid children containing wide content need `min-w-0` to avoid mobile overflow.
+
+**Layout**: two columns on `lg`. `Sidebar.astro` (name, role, summary, section nav with scroll-spy, social icons, language and theme toggles) is sticky on the left; `main` scrolls on the right with Projects, Technologies and Contact. There is no Experience section on purpose: the CV covers it. Below `lg` everything stacks in one column and the section nav is hidden. Sections are plain lists without cards or decorative effects.
 
 ## Deployment
 

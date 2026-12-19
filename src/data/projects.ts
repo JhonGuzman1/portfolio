@@ -25,6 +25,10 @@ export interface Screenshot {
   alt: Localized;
 }
 
+/** Live demo or public site, linked from the project's image. */
+export interface ProjectDemo {
+  url: string;
+}
 export interface ArchitectureNode {
   name: string;
   description: Localized;
@@ -39,6 +43,7 @@ export interface Project {
   planned?: Localized[];
   stack: string[];
   links: ProjectLink[];
+  demo?: ProjectDemo;
   /** Lead visual. If missing, the architecture diagram is used instead. */
   cover?: Screenshot;
   architecture?: {
@@ -51,36 +56,6 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    id: 'apibolivia',
-    name: { es: 'API Bolivia', en: 'API Bolivia' },
-    tagline: {
-      es: 'API REST pública con datos geográficos de Bolivia.',
-      en: 'Public REST API with geographic data about Bolivia.',
-    },
-    summary: {
-      es: 'Endpoints simples y consistentes que cualquier aplicación puede integrar sin autenticación, comenzando por la división administrativa del país: 9 departamentos y 112 provincias.',
-      en: 'Simple, consistent endpoints that any application can integrate without authentication, starting with the country’s administrative divisions: 9 departments and 112 provinces.',
-    },
-    features: [
-      { es: 'Departamentos: listado y consulta por id', en: 'Departments: list and get by id' },
-      { es: 'Provincias: listado, consulta por id y filtro por departamento', en: 'Provinces: list, get by id and filter by department' },
-      { es: 'Respuesta uniforme { success, data, meta }', en: 'Uniform { success, data, meta } response' },
-      { es: 'JSON UTF-8 con CORS habilitado, sin API key', en: 'UTF-8 JSON with CORS enabled, no API key' },
-      { es: 'Consola para probar endpoints desde el sitio', en: 'In-site console to try endpoints' },
-    ],
-    // Verified from the public site: Astro-built frontend (_astro assets),
-    // served through Cloudflare. Backend stack still to be confirmed.
-    stack: ['REST', 'JSON', 'Astro', 'Cloudflare'],
-    links: [{ label: { es: 'Visitar apibolivia.com', en: 'Visit apibolivia.com' }, href: 'https://apibolivia.com' }],
-    cover: {
-      src: apiboliviaShot,
-      alt: {
-        es: 'Página principal de API Bolivia con la consola para probar la API',
-        en: 'API Bolivia home page with the API console',
-      },
-    },
-  },
-  {
     id: 'inventory',
     name: { es: 'Sistema de Gestión de Inventario', en: 'Inventory Management System' },
     tagline: {
@@ -88,8 +63,8 @@ export const projects: Project[] = [
       en: 'Web system for inventory and warehouse management.',
     },
     summary: {
-      es: 'Sistema empresarial para administrar productos, almacenes, proveedores y operaciones de inventario. Cada cambio de stock nace de un documento y queda registrado como movimiento.',
-      en: 'A business system to manage products, warehouses, suppliers and inventory operations. Every stock change originates from a document and is recorded as a movement.',
+      es: 'Sistema empresarial para administrar productos, almacenes, proveedores y operaciones de inventario.',
+      en: 'A business system to manage products, warehouses, suppliers and inventory operations.',
     },
     features: [
       {
@@ -105,8 +80,8 @@ export const projects: Project[] = [
         en: 'Opening stock, adjustments, physical counts and transfers',
       },
       {
-        es: 'Flujo borrador → confirmado → anulado, sin saldos negativos',
-        en: 'Draft → confirmed → voided workflow, with no negative balances',
+        es: 'Flujo de documento: borrador, confirmado y anulado',
+        en: 'Document workflow: draft, confirmed and voided',
       },
       {
         es: 'Kardex y stock actual por almacén, ubicación y lote',
@@ -117,8 +92,8 @@ export const projects: Project[] = [
         en: 'Per-screen and per-action permissions, change audit and security log',
       },
       {
-        es: 'Importación y exportación masiva en Excel con vista previa',
-        en: 'Bulk Excel import and export with preview',
+        es: 'Importación y exportación masiva en Excel',
+        en: 'Bulk Excel import and export',
       },
     ],
     stack: [
@@ -155,5 +130,30 @@ export const projects: Project[] = [
         },
       },
     ],
+  },
+  {
+    id: 'apibolivia',
+    name: { es: 'API Bolivia', en: 'API Bolivia' },
+    tagline: {
+      es: 'API REST pública con datos geográficos de Bolivia.',
+      en: 'Public REST API with geographic data about Bolivia.',
+    },
+    summary: {
+      es: 'Endpoints simples y consistentes que cualquier aplicación puede integrar sin autenticación, comenzando por la división administrativa del país: 9 departamentos y 112 provincias.',
+      en: 'Simple, consistent endpoints that any application can integrate without authentication, starting with the country’s administrative divisions: 9 departments and 112 provinces.',
+    },
+    features: [],
+    // Verified from the public site: Astro-built frontend (_astro assets),
+    // served through Cloudflare. Backend stack still to be confirmed.
+    stack: ['REST', 'JSON', 'Astro', 'Cloudflare'],
+    links: [],
+    demo: { url: 'https://apibolivia.com' },
+    cover: {
+      src: apiboliviaShot,
+      alt: {
+        es: 'Página principal de API Bolivia con la consola para probar la API',
+        en: 'API Bolivia home page with the API console',
+      },
+    },
   },
 ];

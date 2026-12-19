@@ -29,12 +29,9 @@ export const site = {
     } satisfies Localized,
   },
 
-
-
-  // TODO: replace with real profile URLs. `null` hides the link.
   links: {
-    github: null,
-    linkedin: null,
-    email: null,
+    github: 'https://github.com/JhonGuzman1',
+    linkedin: 'https://www.linkedin.com/in/jhon-guzman-o/',
+    email: 'jdguzman.ortega@gmail.com',
   } as SiteLinks,
 };

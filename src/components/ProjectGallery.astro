@@ -1,0 +1,213 @@
+---
+import { Image } from 'astro:assets';
+import type { Screenshot } from '../data/projects';
+import { t, ui, type Lang } from '../i18n';
+
+interface Props {
+  images: Screenshot[];
+  lang: Lang;
+  /** Optional external link shown next to the "View" button (e.g. the live demo). */
+  link?: { href: string; label: string };
+}
+
+const { images, lang, link } = Astro.props;
+const many = images.length > 1;
+// The frame takes the proportions of the first image; others are centered inside it.
+const ratio = `${images[0].src.width} / ${images[0].src.height}`;
+const arrow = 'M15 6l-6 6 6 6';
+---
+
+<div data-gallery class="group/gallery">
+  <div class="border-line bg-surface-2 relative overflow-hidden rounded-lg border">
+    <div
+      data-track
+      class="flex snap-x snap-mandatory overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      style={`aspect-ratio: ${ratio}`}
+    >
+      {
+        images.map((img, i) => (
+          <div
+            class="grid w-full shrink-0 snap-center place-items-center"
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`${t(ui.project.image, lang)} ${i + 1} / ${images.length}`}
+          >
+            <Image
+              src={img.src}
+              alt={t(img.alt, lang)}
+              widths={[600, 900, 1200]}
+              sizes="(min-width: 1024px) 560px, 100vw"
+              loading={i === 0 ? 'eager' : 'lazy'}
+              class="block max-h-full w-full object-contain"
+            />
+          </div>
+        ))
+      }
+    </div>
+
+    {
+      many && (
+        <>
+          <button
+            type="button"
+            data-prev
+            aria-label={t(ui.project.previous, lang)}
+            class="bg-bg/80 text-fg hover:bg-bg absolute top-1/2 left-2 grid size-8 -translate-y-1/2 place-items-center rounded-full opacity-0 backdrop-blur transition group-hover/gallery:opacity-100 focus-visible:opacity-100 disabled:!opacity-0 [@media(hover:none)]:opacity-100"
+          >
+            <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={arrow} /></svg>
+          </button>
+          <button
+            type="button"
+            data-next
+            aria-label={t(ui.project.next, lang)}
+            class="bg-bg/80 text-fg hover:bg-bg absolute top-1/2 right-2 grid size-8 -translate-y-1/2 place-items-center rounded-full opacity-0 backdrop-blur transition group-hover/gallery:opacity-100 focus-visible:opacity-100 disabled:!opacity-0 [@media(hover:none)]:opacity-100"
+          >
+            <svg viewBox="0 0 24 24" class="size-4 rotate-180" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={arrow} /></svg>
+          </button>
+        </>
+      )
+    }
+
+    <div class="absolute right-2 bottom-2 flex items-center gap-2">
+      {
+        link && (
+          <a
+            href={link.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="bg-accent text-accent-ink inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-medium transition hover:opacity-90"
+          >
+            {link.label}
+            <span aria-hidden="true">↗</span>
+          </a>
+        )
+      }
+      <button
+        type="button"
+        data-view
+        class="bg-bg/80 text-fg hover:bg-bg inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium backdrop-blur transition"
+      >
+        <svg viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+        </svg>
+        {t(ui.project.view, lang)}
+      </button>
+    </div>
+  </div>
+
+  {
+    many && (
+      <div class="mt-3 flex justify-center gap-1.5" aria-hidden="true">
+        {images.map((_, i) => (
+          <span data-dot={i} class="bg-line-strong h-1.5 w-1.5 rounded-full transition-all [&.is-active]:bg-accent [&.is-active]:w-4" />
+        ))}
+      </div>
+    )
+  }
+
+  <dialog
+    data-viewer
+    class="bg-bg/95 text-fg m-0 h-dvh max-h-none w-screen max-w-none p-0 backdrop:bg-black/60"
+    aria-label={t(ui.project.view, lang)}
+  >
+    <div class="relative flex h-full w-full items-center justify-center p-4 sm:p-12">
+      {
+        images.map((img, i) => (
+          <figure data-full={i} class="hidden h-full w-full items-center justify-center [&.is-active]:flex">
+            <Image
+              src={img.src}
+              alt={t(img.alt, lang)}
+              widths={[900, 1440]}
+              sizes="100vw"
+              loading="lazy"
+              class="border-line max-h-full w-auto max-w-full rounded-lg border object-contain"
+            />
+          </figure>
+        ))
+      }
+      <button
+        type="button"
+        data-close
+        aria-label={t(ui.project.close, lang)}
+        class="bg-surface-2 hover:bg-line absolute top-4 right-4 grid size-9 place-items-center rounded-full transition-colors"
+      >
+        <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
+      {
+        many && (
+          <>
+            <button type="button" data-full-prev aria-label={t(ui.project.previous, lang)} class="bg-surface-2 hover:bg-line absolute top-1/2 left-3 grid size-10 -translate-y-1/2 place-items-center rounded-full transition-colors">
+              <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={arrow} /></svg>
+            </button>
+            <button type="button" data-full-next aria-label={t(ui.project.next, lang)} class="bg-surface-2 hover:bg-line absolute top-1/2 right-3 grid size-10 -translate-y-1/2 place-items-center rounded-full transition-colors">
+              <svg viewBox="0 0 24 24" class="size-5 rotate-180" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={arrow} /></svg>
+            </button>
+          </>
+        )
+      }
+    </div>
+  </dialog>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((gallery) => {
+    const track = gallery.querySelector<HTMLElement>('[data-track]')!;
+    const slides = [...track.children] as HTMLElement[];
+    const dots = [...gallery.querySelectorAll<HTMLElement>('[data-dot]')];
+    const prev = gallery.querySelector<HTMLButtonElement>('[data-prev]');
+    const next = gallery.querySelector<HTMLButtonElement>('[data-next]');
+    const viewer = gallery.querySelector<HTMLDialogElement>('[data-viewer]')!;
+    const full = [...viewer.querySelectorAll<HTMLElement>('[data-full]')];
+    const last = slides.length - 1;
+    let current = 0;
+    let viewing = 0;
+
+    const update = () => {
+      dots.forEach((d, i) => d.classList.toggle('is-active', i === current));
+      if (prev) prev.disabled = current === 0;
+      if (next) next.disabled = current === last;
+    };
+    const goTo = (i: number) => {
+      current = Math.max(0, Math.min(last, i));
+      track.scrollTo({ left: current * track.clientWidth });
+      update();
+    };
+    // Keep the index in sync when the user swipes or scrolls the track.
+    track.addEventListener(
+      'scroll',
+      () => {
+        const i = Math.round(track.scrollLeft / track.clientWidth);
+        if (i !== current) {
+          current = i;
+          update();
+        }
+      },
+      { passive: true },
+    );
+    prev?.addEventListener('click', () => goTo(current - 1));
+    next?.addEventListener('click', () => goTo(current + 1));
+
+    const show = (i: number) => {
+      viewing = (i + slides.length) % slides.length;
+      full.forEach((f, j) => f.classList.toggle('is-active', j === viewing));
+    };
+    gallery.querySelector('[data-view]')!.addEventListener('click', () => {
+      show(current);
+      viewer.showModal();
+    });
+    viewer.querySelector('[data-close]')!.addEventListener('click', () => viewer.close());
+    viewer.querySelector('[data-full-prev]')?.addEventListener('click', () => show(viewing - 1));
+    viewer.querySelector('[data-full-next]')?.addEventListener('click', () => show(viewing + 1));
+    viewer.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') show(viewing - 1);
+      if (e.key === 'ArrowRight') show(viewing + 1);
+    });
+    // Close when clicking anywhere outside the image and the controls.
+    viewer.addEventListener('click', (e) => {
+      if (!(e.target as HTMLElement).closest('img, button')) viewer.close();
+    });
+    viewer.addEventListener('close', () => goTo(viewing));
+
+    update();
+  });
+</script>

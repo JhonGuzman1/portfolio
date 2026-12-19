@@ -20,29 +20,26 @@ export function homePath(lang: Lang): string {
 /** Interface strings that are not part of the content data. */
 export const ui = {
   nav: {
-    about: { es: 'Sobre mí', en: 'About' },
     projects: { es: 'Proyectos', en: 'Projects' },
-    stack: { es: 'Stack', en: 'Stack' },
+    stack: { es: 'Tecnologías', en: 'Technologies' },
     contact: { es: 'Contacto', en: 'Contact' },
   },
-  hero: {
-    cta: { es: 'Ver proyectos', en: 'View projects' },
+  links: {
+    email: { es: 'Correo', en: 'Email' },
   },
   sections: {
     projects: {
-      kicker: { es: 'Proyectos', en: 'Projects' },
       title: { es: 'Proyectos personales', en: 'Personal projects' },
     },
     stack: {
-      kicker: { es: 'Stack técnico', en: 'Technical stack' },
       title: { es: 'Tecnologías', en: 'Technologies' },
     },
     contact: {
       kicker: { es: 'Contacto', en: 'Contact' },
-      title: { es: '¿Quieres ver más de mi trabajo?', en: 'Want to see more of my work?' },
+      title: { es: 'Hablemos', en: "Let's talk" },
       body: {
-        es: 'Encuentra mi código y mi perfil profesional en estos enlaces.',
-        en: 'You can find my code and professional profile at these links.',
+        es: 'Si tienes preguntas sobre mi trabajo o algún proyecto, escríbeme.',
+        en: 'If you have questions about my work or any project, send me an email.',
       },
     },
   },
@@ -50,6 +47,12 @@ export const ui = {
     implemented: { es: 'Implementado', en: 'Implemented' },
     planned: { es: 'Planificado', en: 'Planned' },
     stack: { es: 'Tecnologías', en: 'Technologies' },
+    visit: { es: 'Visitar sitio', en: 'Visit site' },
+    view: { es: 'Ver', en: 'View' },
+    previous: { es: 'Imagen anterior', en: 'Previous image' },
+    next: { es: 'Imagen siguiente', en: 'Next image' },
+    close: { es: 'Cerrar', en: 'Close' },
+    image: { es: 'Imagen', en: 'Image' },
   },
   theme: { es: 'Cambiar tema', en: 'Toggle theme' },
   skip: { es: 'Ir al contenido', en: 'Skip to content' },

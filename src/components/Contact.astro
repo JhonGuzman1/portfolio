@@ -1,4 +1,6 @@
 ---
+import SectionHeading from './SectionHeading.astro';
+import SocialIcon from './SocialIcon.astro';
 import { site } from '../data/site';
 import { t, ui, type Lang } from '../i18n';
 
@@ -10,40 +12,35 @@ const { lang } = Astro.props;
 const { links } = site;
 
 const items = [
-  links.github ? { label: 'GitHub', href: links.github, external: true } : null,
-  links.linkedin ? { label: 'LinkedIn', href: links.linkedin, external: true } : null,
-  links.email ? { label: links.email, href: `mailto:${links.email}`, external: false } : null,
+  links.email ? { label: links.email, href: `mailto:${links.email}`, icon: 'email' as const, external: false } : null,
+  links.github ? { label: 'GitHub', href: links.github, icon: 'github' as const, external: true } : null,
+  links.linkedin ? { label: 'LinkedIn', href: links.linkedin, icon: 'linkedin' as const, external: true } : null,
 ].filter((i) => i !== null);
 ---
 
 {
   items.length > 0 && (
-    <section id="contact" class="py-24 sm:py-32" aria-labelledby="contact-title">
-      <div class="shell">
-        <div class="card relative overflow-hidden px-6 py-14 text-center sm:px-12 sm:py-20" data-reveal>
-          <div
-            aria-hidden="true"
-            class="pointer-events-none absolute -top-32 left-1/2 h-72 w-[40rem] -translate-x-1/2 rounded-full bg-[var(--glow)] blur-3xl"
-          />
-          <p class="kicker relative mb-4 justify-center">{t(ui.sections.contact.kicker, lang)}</p>
-          <h2 id="contact-title" class="relative text-3xl font-semibold tracking-[-0.03em] text-balance sm:text-4xl">
-            {t(ui.sections.contact.title, lang)}
-          </h2>
-          <p class="text-muted relative mx-auto mt-4 max-w-md">{t(ui.sections.contact.body, lang)}</p>
-          <div class="relative mt-8 flex flex-wrap justify-center gap-3">
-            {items.map((item, i) => (
-              <a
-                href={item.href}
-                class={i === 0 ? 'btn-primary' : 'btn-ghost'}
-                {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-              >
-                {item.label}
-                {item.external && <span aria-hidden="true">↗</span>}
-              </a>
-            ))}
-          </div>
-        </div>
-      </div>
+    <section id="contact" class="mb-24 scroll-mt-16 lg:mb-32 lg:scroll-mt-24" aria-labelledby="contact-title">
+      <SectionHeading id="contact" title={t(ui.sections.contact.kicker, lang)} />
+      <p class="text-2xl font-semibold tracking-tight">{t(ui.sections.contact.title, lang)}</p>
+      <p class="text-muted mt-3 leading-relaxed">{t(ui.sections.contact.body, lang)}</p>
+      <ul class="mt-6 space-y-3">
+        {items.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class="hover:text-accent group inline-flex items-center gap-3 font-medium transition-colors"
+              {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+            >
+              <SocialIcon name={item.icon} class="text-muted group-hover:text-accent size-4 transition-colors" />
+              {item.label}
+              {item.external && (
+                <span aria-hidden="true" class="text-faint transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+              )}
+            </a>
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }

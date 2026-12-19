@@ -1,0 +1,41 @@
+---
+import SocialIcon from './SocialIcon.astro';
+import { site } from '../data/site';
+import { t, ui, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  class?: string;
+}
+
+const { lang, class: className } = Astro.props;
+const { links } = site;
+
+const items = [
+  links.github ? { label: 'GitHub', href: links.github, icon: 'github' as const, external: true } : null,
+  links.linkedin ? { label: 'LinkedIn', href: links.linkedin, icon: 'linkedin' as const, external: true } : null,
+  links.email
+    ? { label: t(ui.links.email, lang), href: `mailto:${links.email}`, icon: 'email' as const, external: false }
+    : null,
+].filter((i) => i !== null);
+---
+
+{
+  items.length > 0 && (
+    <ul class:list={['flex items-center gap-1', className]}>
+      {items.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            aria-label={item.label}
+            title={item.label}
+            class="text-muted hover:text-fg hover:bg-surface-2 grid size-9 place-items-center rounded-full transition-colors"
+            {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+          >
+            <SocialIcon name={item.icon} class={item.icon === 'email' ? 'size-[1.15rem]' : 'size-[1.05rem]'} />
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}

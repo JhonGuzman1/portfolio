@@ -21,7 +21,6 @@
   --accent: #6ee7b7;
   --accent-ink: #052e1f;
   --accent-soft: rgb(110 231 183 / 0.1);
-  --glow: rgb(110 231 183 / 0.07);
   color-scheme: dark;
 }
 
@@ -37,7 +36,6 @@
   --accent: #0e8a5f;
   --accent-ink: #ffffff;
   --accent-soft: rgb(14 138 95 / 0.09);
-  --glow: rgb(14 138 95 / 0.06);
   color-scheme: light;
 }
 
@@ -61,7 +59,6 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -83,55 +80,14 @@
 }
 
 @layer components {
-  .shell {
-    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
-  }
-
-  .kicker {
-    @apply text-accent inline-flex items-center gap-2 font-mono text-xs font-medium tracking-wide;
-  }
-
   .chip {
-    @apply border-line bg-surface-2 text-muted inline-flex items-center rounded-full border px-2.5 py-1 text-xs leading-none;
+    @apply bg-accent-soft text-accent inline-flex items-center rounded-full px-2.5 py-1 text-xs leading-none font-medium;
   }
-
-  .btn-primary,
-  .btn-ghost {
-    @apply inline-flex h-10 items-center gap-2 rounded-full px-5 text-sm font-medium transition;
-  }
-  .btn-primary {
-    @apply bg-fg text-bg hover:opacity-90;
-  }
-  .btn-ghost {
-    @apply border-line text-fg hover:border-line-strong hover:bg-surface border;
-  }
-
-  .card {
-    @apply border-line bg-surface rounded-2xl border;
-  }
-}
-
-/* Reveal on scroll; only when JS is available so content never stays hidden. */
-.js [data-reveal] {
-  opacity: 0;
-  transform: translateY(12px);
-  transition:
-    opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
-    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.js [data-reveal].is-visible {
-  opacity: 1;
-  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  .js [data-reveal] {
-    opacity: 1;
-    transform: none;
-    transition: none;
   }
   *,
   *::before,

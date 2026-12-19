@@ -11,15 +11,9 @@ interface Props {
 const { lang } = Astro.props;
 ---
 
-<section id="projects" class="py-24 sm:py-32" aria-labelledby="projects-title">
-  <div class="shell">
-    <SectionHeading
-      id="projects"
-      kicker={t(ui.sections.projects.kicker, lang)}
-      title={t(ui.sections.projects.title, lang)}
-    />
-    <div class="space-y-8 sm:space-y-10">
-      {projects.map((project, i) => <ProjectCard project={project} index={i} lang={lang} />)}
-    </div>
+<section id="projects" class="mb-24 scroll-mt-16 lg:mb-32 lg:scroll-mt-24" aria-labelledby="projects-title">
+  <SectionHeading id="projects" title={t(ui.sections.projects.title, lang)} />
+  <div class="space-y-20">
+    {projects.map((project) => <ProjectCard project={project} lang={lang} />)}
   </div>
 </section>

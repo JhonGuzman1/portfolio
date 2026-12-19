@@ -1,8 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Header from './Header.astro';
-import Hero from './Hero.astro';
-import About from './About.astro';
+import Sidebar from './Sidebar.astro';
 import Projects from './Projects.astro';
 import Stack from './Stack.astro';
 import Contact from './Contact.astro';
@@ -17,13 +15,13 @@ const { lang } = Astro.props;
 ---
 
 <BaseLayout lang={lang}>
-  <Header lang={lang} />
-  <main id="main">
-    <Hero lang={lang} />
-    <About lang={lang} />
-    <Projects lang={lang} />
-    <Stack lang={lang} />
-    <Contact lang={lang} />
-  </main>
-  <Footer />
+  <div class="mx-auto min-h-dvh max-w-6xl px-6 sm:px-10 lg:flex lg:justify-between lg:gap-12 lg:px-16">
+    <Sidebar lang={lang} />
+    <main id="main" class="pb-16 lg:w-[52%] lg:py-24">
+      <Projects lang={lang} />
+      <Stack lang={lang} />
+      <Contact lang={lang} />
+      <Footer />
+    </main>
+  </div>
 </BaseLayout>
